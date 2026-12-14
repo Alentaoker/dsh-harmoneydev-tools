@@ -14,8 +14,8 @@ test('release staging keeps session source modules and their hashes while exclud
     for(const name of ['README.md','CHANGELOG.md','THIRD_PARTY_NOTICES.md','LICENSE'])await writeFile(join(source,name),'fixture');
     for(const name of ['dsh-harmony','dsh-e2e'])await writeFile(join(source,'plugin',name,'package.json'),JSON.stringify({name,version:'1.0.0'}));
     const lib=join(source,'plugin/dsh-harmony/vendor/lib');
-    const included=['session-reader.ts','session-control-store.ts','session.ts','SessionSidebar.tsx','session-log.test.mjs'];
-    const excluded=['session.v4.jsonl','session.v4.jsonl.gz','session-123.json','session.txt','.env','.ENV.local','.npmrc','.git-credentials','trace.log','private.key'];
+    const included=['session-reader.ts','session-control-store.ts','session.ts','SessionSidebar.tsx'];
+    const excluded=['session.v4.jsonl','session.v4.jsonl.gz','session-123.json','session.txt','session-log.test.mjs','.env','.ENV.local','.npmrc','.git-credentials','trace.log','private.key'];
     for(const name of [...included,...excluded])await writeFile(join(lib,name),'fixture '+name);
     const run=()=>spawnSync(process.execPath,[join(source,'scripts/prepare-release.mjs'),stage],{encoding:'utf8',windowsHide:true});
     const result=run();assert.equal(result.status,0,result.stderr);
