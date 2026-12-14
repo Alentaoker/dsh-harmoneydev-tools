@@ -36,6 +36,6 @@ function Resolve-InstallEnvironment {
   if ($LASTEXITCODE -ne 0) { throw 'npm preflight failed.' }
   $hostVersion=& $cli --version
   if ($LASTEXITCODE -ne 0) { throw 'DSH CLI version probe failed.' }
-  if ("$hostVersion".Trim() -ne '0.2.0-rc.2') { throw ('Unverified DSH host: '+"$hostVersion".Trim()+'. This release targets 0.2.0-rc.2; no host upgrade or compatibility exemption is performed.') }
+  if ("$hostVersion".Trim() -ne '0.3.0-rc.2') { throw ('Unverified DSH host: '+"$hostVersion".Trim()+'. This release targets 0.3.0-rc.2; no host upgrade or compatibility exemption is performed.') }
   [PSCustomObject]@{DshCli=$cli;DataHome=$data;Profile=$DshProfile;ProfilePath=$profile;NodeExe=$node;NodeVersion=(& $node --version);NpmCli=$npm;NpmVersion="$npmVersion".Trim();HostVersion="$hostVersion".Trim()}
 }

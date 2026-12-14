@@ -1,15 +1,14 @@
-# 安装与AI升级：0.6.0-rc.1
+# 安装与AI升级：0.6.0-rc.2
 
-两个插件配套升级，适用 Windows x64、DSH 0.2.0-rc.2、Node.js 24。本版为RC预发布。[固定版本下载](https://github.com/Alentaoker/dsh-harmoneydev-tools/releases/tag/v0.6.0-rc.1) · [自审验收与未验范围](LOG_ANALYSIS_SELF_REVIEW_20261105.md) · [日志使用指南](LOG_WORKBENCH.md)
+两个插件配套升级，适用 Windows x64、DSH 0.3.0-rc.2、Node.js 24。本版为RC预发布。[固定版本下载](https://github.com/Alentaoker/dsh-harmoneydev-tools/releases/tag/v0.6.0-rc.2) · [自审验收与未验范围](LOG_ANALYSIS_SELF_REVIEW_20261105.md) · [日志使用指南](LOG_WORKBENCH.md)
 
-2026-11-06 的 main 源码已包含[投屏 protobuf 兼容修复](NATIVE_VIDEO_ABI_20261106.md)，尚无新的 tag/Release；上方固定版本下载仍是原安装包，不含这次修复。需要该修复时使用当前主干源码或兼容修复文档中的候选包作为 `$source`，再按实际安装路径构建登记。故障设备和长期推流稳定性仍需分别验收。
 
 ## 版本与数据
 
 | 项目 | 本版 |
 |---|---|
-| 设备插件安装名 | `dsh-harmony`，`0.6.0-rc.1` |
-| 日志插件安装名 | `dsh-log-analysis`，`0.6.0-rc.1` |
+| 设备插件安装名 | `dsh-harmony`，`0.6.0-rc.2` |
+| 日志插件安装名 | `dsh-log-analysis`，`0.6.0-rc.2` |
 | 日志源码目录 | `plugin/dsh-e2e`，沿用历史目录名 |
 | 日志数据目录 | 原 `DSH_HOME/storages/dshE2E`，不搬迁 |
 | 日志入口 | 会话标题栏“日志分析” |
@@ -23,12 +22,12 @@
 
 从固定Release下载源码ZIP和同名 `.zip.sha256`，给另一台电脑升级时一起传递：
 
-`dsh-harmony-0.6.0-rc.1-log-analysis-0.6.0-rc.1-windows-source.zip`
+`dsh-harmony-0.6.0-rc.2-log-analysis-0.6.0-rc.2-windows-source.zip`
 
 下面所有示例路径都必须替换为目标电脑已核实的真实路径，不能照抄开发机的E盘：
 
 ```powershell
-$archive = 'D:\Downloads\dsh-harmony-0.6.0-rc.1-log-analysis-0.6.0-rc.1-windows-source.zip'
+$archive = 'D:\Downloads\dsh-harmony-0.6.0-rc.2-log-analysis-0.6.0-rc.2-windows-source.zip'
 $expected = ((Get-Content -LiteralPath ($archive + '.sha256') -Raw).Trim() -split '\s+')[0]
 $actual = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
 if ($actual -ine $expected) { throw '压缩包校验失败，停止升级' }
@@ -39,7 +38,7 @@ if ($actual -ine $expected) { throw '压缩包校验失败，停止升级' }
 ## 盘点路径和运行环境
 
 ```powershell
-$source = 'D:\DSH-Plugins\dsh-harmony-0.6.0-rc.1-log-analysis-0.6.0-rc.1-windows-source'
+$source = 'D:\DSH-Plugins\dsh-harmony-0.6.0-rc.2-log-analysis-0.6.0-rc.2-windows-source'
 $dshExe = 'D:\DeepSeekHarness\App\DeepSeek Harness.exe'
 $dshCli = 'D:\DeepSeekHarness\App\resources\runtime\cli\bin\dsh.cmd'
 $dataHome = 'D:\DeepSeekHarness\Data'
@@ -54,9 +53,9 @@ $profile = Join-Path $dataHome ('profiles\' + $profileName)
 if ($LASTEXITCODE -ne 0) { throw '源码包或目标profile预检失败' }
 ```
 
-从原启动器、实际进程和profile核实DSH_HOME，不能默认终端的用户目录就是宿主数据目录。Node必须为24，宿主应为0.2.0-rc.2；不自动升级宿主。`npm-cli.js` 通过所选Node执行，不用 `npm.ps1`。
+从原启动器、实际进程和profile核实DSH_HOME，不能默认终端的用户目录就是宿主数据目录。Node必须为24，宿主应为0.3.0-rc.2；不自动升级宿主。`npm-cli.js` 通过所选Node执行，不用 `npm.ps1`。
 
-预检应为 `passed`、两包版本 `0.6.0-rc.1`、`releaseChecksums: true`、`pairedSources: 26`。它校验清单内源码SHA256；修改源码后不能继续拿原清单宣称一致。profile必须已初始化，新安装应先用目标DSH_HOME启动一次目标profile再退出，不能临时换空DSH_HOME制造成功。
+预检应为 `passed`、两包版本 `0.6.0-rc.2`、`releaseChecksums: true`、`pairedSources: 26`。它校验清单内源码SHA256；修改源码后不能继续拿原清单宣称一致。profile必须已初始化，新安装应先用目标DSH_HOME启动一次目标profile再退出，不能临时换空DSH_HOME制造成功。
 
 检查profile自定义cordis配置是否引用 `dsh-e2e` 或 `dsh-harmony/agent`，遇到引用先核对用途，不盲删整份配置。新来源的 `node_modules` 若是指向旧来源的junction，核实后只移除junction本身，再干净安装；不要沿junction递归删除旧依赖。
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-harmony",
-  "version": "0.6.0-rc.1",
+  "version": "0.6.0-rc.2",
   "private": true,
   "type": "module",
   "main": "lib/index.js",
@@ -46,8 +46,8 @@
     "ws": "8.21.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.4",
-    "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2",
     "node-pty": "1.2.0-beta.15"
   },
   "devDependencies": {
